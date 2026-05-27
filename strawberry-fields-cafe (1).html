@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Strawberry Fields Cafe — Cyberjaya</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=Cormorant+Garamond:ital,wght@1,300;1,500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --red:#C0392B;
+  --red-light:#E74C3C;
+  --cream:#FAF3E8;
+  --cream-dark:#F0E6D3;
+  --brown:#4A2C17;
+  --brown-mid:#7A4A2A;
+  --warm-orange:#D4631A;
+  --black:#1A0F0A;
+  --white:#FFFDF9;
+  --gold:#C9922A;
+  --text-muted:#8B6F5E;
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--black);
+  color:var(--cream);
+  font-family:'DM Sans',sans-serif;
+  font-size:16px;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--black)}
+::-webkit-scrollbar-thumb{background:var(--brown-mid);border-radius:3px}
+
+/* ─── NAV ─── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:1.2rem 3rem;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:background .4s,padding .4s;
+}
+nav.scrolled{background:rgba(26,15,10,.94);backdrop-filter:blur(12px);padding:.9rem 3rem;box-shadow:0 2px 30px rgba(0,0,0,.4)}
+.nav-logo{
+  font-family:'Playfair Display',serif;
+  font-size:1.35rem;letter-spacing:.04em;color:var(--cream);text-decoration:none;
+}
+.nav-logo span{color:var(--red-light)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:var(--cream);text-decoration:none;font-size:.88rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;opacity:.8;transition:opacity .25s,color .25s}
+.nav-links a:hover{opacity:1;color:var(--gold)}
+.nav-cta{
+  background:var(--red);color:var(--white);
+  padding:.55rem 1.4rem;border-radius:2px;
+  text-decoration:none;font-size:.85rem;font-weight:500;letter-spacing:.05em;text-transform:uppercase;
+  transition:background .25s,transform .2s;
+}
+.nav-cta:hover{background:var(--red-light);transform:translateY(-1px)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:.3rem}
+.hamburger span{display:block;width:24px;height:2px;background:var(--cream);border-radius:2px;transition:.3s}
+
+/* ─── HERO ─── */
+.hero{
+  min-height:100vh;position:relative;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  overflow:hidden;padding:0 2rem;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(192,57,43,.18) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 30%, rgba(212,99,26,.12) 0%, transparent 55%),
+    linear-gradient(180deg, rgba(26,15,10,.3) 0%, rgba(26,15,10,.85) 100%);
+  z-index:1;
+}
+.hero-pattern{
+  position:absolute;inset:0;z-index:0;
+  background-image:
+    radial-gradient(circle at 15% 85%, rgba(192,57,43,.25) 0%, transparent 40%),
+    radial-gradient(circle at 85% 15%, rgba(201,146,42,.15) 0%, transparent 35%),
+    radial-gradient(circle at 50% 50%, rgba(74,44,23,.9) 0%, rgba(26,15,10,1) 70%);
+}
+/* Animated food emoji blobs as stand-in for photos */
+.hero-orb{
+  position:absolute;border-radius:50%;filter:blur(60px);animation:drift 8s ease-in-out infinite;z-index:0;
+}
+.orb1{width:500px;height:500px;background:rgba(192,57,43,.12);top:-10%;left:-10%;animation-delay:0s}
+.orb2{width:400px;height:400px;background:rgba(201,146,42,.1);bottom:-5%;right:-5%;animation-delay:-4s}
+@keyframes drift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(20px,-20px) scale(1.05)}}
+
+.hero-food-grid{
+  position:absolute;inset:0;z-index:0;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(4,1fr);gap:0;opacity:.06;
+}
+.hero-food-cell{border:1px solid rgba(250,243,232,.3)}
+
+.hero-content{position:relative;z-index:2;max-width:820px}
+.hero-badge{
+  display:inline-block;
+  border:1px solid rgba(201,146,42,.6);color:var(--gold);
+  font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;padding:.45rem 1.2rem;border-radius:2px;
+  margin-bottom:1.8rem;
+  animation:fadeUp .8s ease forwards;opacity:0;
+}
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.8rem,7vw,5.2rem);line-height:1.08;
+  font-weight:700;margin-bottom:1.4rem;
+  animation:fadeUp .8s .2s ease forwards;opacity:0;
+}
+.hero h1 em{font-style:italic;color:var(--red-light)}
+.hero p{
+  font-size:1.1rem;color:rgba(250,243,232,.75);max-width:520px;margin:0 auto 2.5rem;
+  animation:fadeUp .8s .4s ease forwards;opacity:0;
+}
+.hero-btns{
+  display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;
+  animation:fadeUp .8s .6s ease forwards;opacity:0;
+}
+.btn-primary{
+  background:var(--red);color:var(--white);
+  padding:.85rem 2.2rem;border-radius:2px;text-decoration:none;
+  font-weight:500;letter-spacing:.04em;font-size:.95rem;
+  transition:background .25s,transform .2s,box-shadow .25s;
+  box-shadow:0 4px 24px rgba(192,57,43,.4);
+}
+.btn-primary:hover{background:var(--red-light);transform:translateY(-2px);box-shadow:0 8px 32px rgba(192,57,43,.5)}
+.btn-outline{
+  border:1px solid rgba(250,243,232,.5);color:var(--cream);
+  padding:.85rem 2.2rem;border-radius:2px;text-decoration:none;
+  font-weight:500;letter-spacing:.04em;font-size:.95rem;
+  transition:border-color .25s,color .25s,transform .2s;
+}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+
+.hero-scroll{
+  position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);z-index:2;
+  display:flex;flex-direction:column;align-items:center;gap:.5rem;
+  animation:fadeIn 1.2s 1s ease forwards;opacity:0;
+}
+.hero-scroll span{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(250,243,232,.5)}
+.scroll-line{width:1px;height:50px;background:linear-gradient(to bottom,rgba(201,146,42,.8),transparent);animation:scrollPulse 2s ease infinite}
+@keyframes scrollPulse{0%,100%{opacity:.4;transform:scaleY(1)}50%{opacity:1;transform:scaleY(1.2)}}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* ─── SECTION COMMONS ─── */
+section{padding:7rem 3rem}
+.section-tag{
+  font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);
+  margin-bottom:1rem;display:block;
+}
+.section-title{
+  font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);font-weight:700;
+  line-height:1.15;margin-bottom:1.2rem;color:var(--cream);
+}
+.section-title em{font-style:italic;color:var(--red-light)}
+.section-subtitle{color:var(--text-muted);font-size:1rem;max-width:520px;line-height:1.75}
+.divider{width:48px;height:2px;background:var(--red);margin:1.5rem 0}
+
+/* ─── STATS BAR ─── */
+.stats-bar{
+  background:var(--brown);padding:2rem 3rem;
+  display:grid;grid-template-columns:repeat(4,1fr);text-align:center;
+  border-top:1px solid rgba(201,146,42,.2);border-bottom:1px solid rgba(201,146,42,.2);
+}
+.stat-item{}
+.stat-num{
+  font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:700;color:var(--gold);display:block;line-height:1;margin-bottom:.3rem;
+}
+.stat-label{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(250,243,232,.6)}
+
+/* ─── ABOUT ─── */
+.about{background:var(--black);display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
+.about-visual{position:relative}
+.about-img-main{
+  width:100%;aspect-ratio:4/5;border-radius:4px;overflow:hidden;
+  background:linear-gradient(135deg,var(--brown) 0%,var(--brown-mid) 50%,rgba(192,57,43,.4) 100%);
+  display:flex;align-items:center;justify-content:center;
+  font-size:6rem;position:relative;
+}
+.about-img-main::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(26,15,10,.6) 0%,transparent 60%);
+}
+.about-img-float{
+  position:absolute;bottom:-2rem;right:-2rem;width:55%;aspect-ratio:1;
+  border-radius:4px;overflow:hidden;
+  background:linear-gradient(135deg,rgba(201,146,42,.3) 0%,var(--brown-mid) 100%);
+  display:flex;align-items:center;justify-content:center;
+  font-size:4rem;border:3px solid var(--black);
+  box-shadow:0 20px 60px rgba(0,0,0,.5);
+}
+.about-year{
+  position:absolute;top:1.5rem;left:1.5rem;z-index:2;
+  background:var(--red);color:var(--white);
+  padding:.6rem 1rem;border-radius:2px;
+  font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;
+}
+.about-text{}
+.about-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:2rem}
+.tag{
+  padding:.4rem 1rem;border:1px solid rgba(201,146,42,.3);border-radius:2px;
+  font-size:.8rem;letter-spacing:.05em;color:var(--gold);
+}
+
+/* ─── MENU FEATURED ─── */
+.featured{background:var(--brown)}
+.featured-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3.5rem;flex-wrap:wrap;gap:1rem}
+.dishes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.5rem}
+.dish-card{
+  background:var(--black);border-radius:4px;overflow:hidden;
+  border:1px solid rgba(250,243,232,.06);
+  transition:transform .3s,box-shadow .3s,border-color .3s;cursor:pointer;
+  position:relative;
+}
+.dish-card:hover{transform:translateY(-6px);box-shadow:0 24px 60px rgba(0,0,0,.5);border-color:rgba(201,146,42,.3)}
+.dish-img{
+  width:100%;aspect-ratio:4/3;
+  display:flex;align-items:center;justify-content:center;
+  font-size:4rem;position:relative;overflow:hidden;
+}
+.dish-card:nth-child(1) .dish-img{background:linear-gradient(135deg,#2C1810 0%,#5C2E1A 50%,#8B3A1F 100%)}
+.dish-card:nth-child(2) .dish-img{background:linear-gradient(135deg,#1A1200 0%,#3D2800 50%,#7A3D00 100%)}
+.dish-card:nth-child(3) .dish-img{background:linear-gradient(135deg,#0A2010 0%,#1A4020 50%,#2D6B3A 100%)}
+.dish-card:nth-child(4) .dish-img{background:linear-gradient(135deg,#1A0A0A 0%,#3D1010 50%,#7A1E1E 100%)}
+.dish-card:nth-child(5) .dish-img{background:linear-gradient(135deg,#0D1A2A 0%,#1A3050 50%,#1F4A7A 100%)}
+.dish-badge{
+  position:absolute;top:.8rem;left:.8rem;
+  background:var(--red);color:var(--white);
+  font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;
+  padding:.3rem .7rem;border-radius:2px;font-weight:500;
+}
+.dish-body{padding:1.4rem}
+.dish-name{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;color:var(--cream);margin-bottom:.4rem}
+.dish-desc{font-size:.85rem;color:var(--text-muted);line-height:1.6;margin-bottom:1rem}
+.dish-footer{display:flex;align-items:center;justify-content:space-between}
+.dish-price{font-size:1.1rem;font-weight:500;color:var(--gold)}
+.dish-rating{display:flex;align-items:center;gap:.3rem;font-size:.8rem;color:rgba(250,243,232,.6)}
+.stars{color:var(--gold);font-size:.75rem}
+
+/* ─── WHY US ─── */
+.why{background:var(--black)}
+.why-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2rem;margin-top:3.5rem}
+.why-card{
+  padding:2rem 1.5rem;border:1px solid rgba(250,243,232,.07);border-radius:4px;
+  transition:border-color .3s,background .3s;
+}
+.why-card:hover{border-color:rgba(201,146,42,.3);background:rgba(74,44,23,.15)}
+.why-icon{font-size:2rem;margin-bottom:1rem;display:block}
+.why-title{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--cream);margin-bottom:.5rem}
+.why-desc{font-size:.85rem;color:var(--text-muted);line-height:1.65}
+
+/* ─── ATMOSPHERE ─── */
+.atmosphere{background:var(--brown);padding:7rem 0}
+.atmosphere-header{padding:0 3rem;margin-bottom:3rem}
+.gallery-grid{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  grid-template-rows:240px 240px;
+  gap:4px;padding:0 3rem;
+}
+.gallery-cell{
+  border-radius:2px;overflow:hidden;position:relative;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;font-size:3rem;
+  transition:filter .3s;
+}
+.gallery-cell:hover{filter:brightness(1.15)}
+.gallery-cell:hover .gallery-label{opacity:1;transform:translateY(0)}
+.gallery-cell:nth-child(1){grid-row:1/3;background:linear-gradient(160deg,#2A1208 0%,#5C2010 40%,#8B2A12 100%)}
+.gallery-cell:nth-child(2){background:linear-gradient(160deg,#120A00 0%,#3D2200 60%,#6B3A00 100%)}
+.gallery-cell:nth-child(3){background:linear-gradient(160deg,#0A1A0A 0%,#1A3020 60%,#2D5030 100%)}
+.gallery-cell:nth-child(4){background:linear-gradient(160deg,#1A0808 0%,#3D1010 60%,#6B1A1A 100%)}
+.gallery-cell:nth-child(5){background:linear-gradient(160deg,#0A0A1A 0%,#1A1A40 60%,#2A2A6B 100%)}
+.gallery-label{
+  position:absolute;bottom:0;left:0;right:0;padding:1rem 1.2rem;
+  background:linear-gradient(to top,rgba(26,15,10,.9) 0%,transparent 100%);
+  font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(250,243,232,.8);
+  opacity:0;transform:translateY(8px);transition:.3s;
+}
+
+/* Food visual overlays */
+.gallery-cell::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at center,rgba(201,146,42,.08) 0%,transparent 70%);
+}
+
+/* ─── REVIEWS ─── */
+.reviews{background:var(--black)}
+.reviews-header{margin-bottom:3.5rem}
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem}
+.review-card{
+  background:rgba(74,44,23,.12);border:1px solid rgba(250,243,232,.07);border-radius:4px;
+  padding:1.8rem;transition:border-color .3s,transform .3s;
+}
+.review-card:hover{border-color:rgba(201,146,42,.2);transform:translateY(-3px)}
+.review-header{display:flex;align-items:center;gap:1rem;margin-bottom:1.2rem}
+.reviewer-avatar{
+  width:44px;height:44px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;font-weight:700;font-family:'Playfair Display',serif;flex-shrink:0;
+  color:var(--cream);
+}
+.av1{background:linear-gradient(135deg,#C0392B,#8B1A1A)}
+.av2{background:linear-gradient(135deg,#C9922A,#7A5A10)}
+.av3{background:linear-gradient(135deg,#2C7A4B,#1A4A2C)}
+.av4{background:linear-gradient(135deg,#2A4A7A,#1A2A50)}
+.av5{background:linear-gradient(135deg,#7A2A7A,#4A1A4A)}
+.av6{background:linear-gradient(135deg,#7A4A10,#4A2A08)}
+.reviewer-info{}
+.reviewer-name{font-weight:500;font-size:.95rem;color:var(--cream);margin-bottom:.15rem}
+.reviewer-meta{font-size:.78rem;color:var(--text-muted)}
+.review-stars{color:var(--gold);font-size:.9rem;margin-bottom:1rem;letter-spacing:.1em}
+.review-text{font-size:.9rem;color:rgba(250,243,232,.75);line-height:1.75}
+.review-tag{
+  display:inline-block;margin-top:.8rem;margin-right:.4rem;
+  font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;
+  padding:.2rem .7rem;border-radius:2px;
+  background:rgba(192,57,43,.15);color:var(--red-light);
+}
+
+/* ─── CONTACT ─── */
+.contact{background:var(--brown);display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start}
+.contact-info{}
+.contact-items{margin-top:2.5rem;display:flex;flex-direction:column;gap:1.8rem}
+.contact-item{display:flex;gap:1rem;align-items:flex-start}
+.contact-icon{font-size:1.4rem;flex-shrink:0;margin-top:.1rem}
+.contact-label{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.3rem}
+.contact-value{color:var(--cream);font-size:.95rem;line-height:1.6}
+.hours-grid{display:grid;grid-template-columns:1fr auto;gap:.3rem .8rem;font-size:.9rem;margin-top:.4rem}
+.hours-grid .day{color:var(--text-muted)}
+.hours-grid .time{color:var(--cream);text-align:right}
+.social-links{display:flex;gap:.8rem;margin-top:2.5rem}
+.social-link{
+  width:40px;height:40px;border-radius:50%;border:1px solid rgba(250,243,232,.2);
+  display:flex;align-items:center;justify-content:center;font-size:1rem;
+  text-decoration:none;color:var(--cream);transition:border-color .25s,background .25s,transform .2s;
+}
+.social-link:hover{border-color:var(--gold);background:rgba(201,146,42,.15);transform:translateY(-2px)}
+.map-placeholder{
+  width:100%;aspect-ratio:4/3;border-radius:4px;overflow:hidden;
+  background:linear-gradient(135deg,rgba(26,15,10,.8) 0%,rgba(74,44,23,.4) 100%);
+  border:1px solid rgba(250,243,232,.1);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;
+  text-align:center;padding:2rem;
+}
+.map-placeholder .map-icon{font-size:3rem}
+.map-placeholder p{font-size:.9rem;color:var(--text-muted);line-height:1.6}
+.map-link{
+  display:inline-block;margin-top:.8rem;padding:.6rem 1.6rem;
+  border:1px solid rgba(201,146,42,.5);border-radius:2px;color:var(--gold);
+  text-decoration:none;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;
+  transition:background .25s,color .25s;
+}
+.map-link:hover{background:var(--gold);color:var(--black)}
+
+/* ─── FLOATING CTA ─── */
+.floating-cta{
+  position:fixed;bottom:2rem;right:2rem;z-index:99;
+  background:var(--red);color:var(--white);
+  padding:.8rem 1.6rem;border-radius:2px;text-decoration:none;
+  font-weight:500;font-size:.88rem;letter-spacing:.04em;
+  box-shadow:0 8px 30px rgba(192,57,43,.5);
+  transition:background .25s,transform .2s,box-shadow .25s;
+  animation:floatIn 1.5s 2s ease forwards;opacity:0;transform:translateY(20px);
+}
+.floating-cta:hover{background:var(--red-light);transform:translateY(-2px);box-shadow:0 12px 40px rgba(192,57,43,.6)}
+@keyframes floatIn{to{opacity:1;transform:translateY(0)}}
+
+/* ─── FOOTER ─── */
+footer{
+  background:var(--black);border-top:1px solid rgba(250,243,232,.06);
+  padding:3rem;text-align:center;
+}
+.footer-logo{
+  font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--cream);
+  margin-bottom:.6rem;display:block;
+}
+.footer-logo span{color:var(--red-light)}
+.footer-tagline{font-style:italic;font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--text-muted);margin-bottom:2rem}
+.footer-links{display:flex;justify-content:center;gap:2.5rem;flex-wrap:wrap;margin-bottom:2rem}
+.footer-links a{color:var(--text-muted);text-decoration:none;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;transition:color .2s}
+.footer-links a:hover{color:var(--gold)}
+.footer-copy{font-size:.78rem;color:rgba(250,243,232,.25);letter-spacing:.04em}
+
+/* ─── ANIMATIONS ON SCROLL ─── */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-30px);transition:opacity .7s ease,transform .7s ease}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(30px);transition:opacity .7s ease,transform .7s ease}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:900px){
+  nav{padding:1rem 1.5rem}
+  nav.scrolled{padding:.8rem 1.5rem}
+  .nav-links,.nav-cta{display:none}
+  .hamburger{display:flex}
+  section{padding:5rem 1.5rem}
+  .stats-bar{grid-template-columns:repeat(2,1fr);gap:2rem}
+  .about{grid-template-columns:1fr}
+  .about-img-float{right:-1rem;bottom:-1rem}
+  .contact{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto;padding:0 1.5rem}
+  .gallery-cell:nth-child(1){grid-row:auto}
+  .atmosphere{padding:5rem 0}
+  .atmosphere-header{padding:0 1.5rem}
+}
+@media(max-width:600px){
+  .hero h1{font-size:2.4rem}
+  .stats-bar{grid-template-columns:1fr 1fr;padding:2rem 1.5rem}
+  .gallery-grid{grid-template-columns:1fr;gap:4px}
+  .gallery-cell{aspect-ratio:16/9}
+  .gallery-cell:nth-child(1){aspect-ratio:16/9}
+  .floating-cta{bottom:1rem;right:1rem;padding:.7rem 1.2rem;font-size:.8rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Strawberry Fields <span>●</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#atmosphere">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Reserve Table</a>
+  <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-pattern"></div>
+  <div class="hero-bg"></div>
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+  <div class="hero-content">
+    <div class="hero-badge">✦ Cyberjaya's Favourite Hidden Gem ✦</div>
+    <h1>Huge Portions.<br><em>Affordable Prices.</em><br>Unforgettable Taste.</h1>
+    <p>Where every meal feels like a feast — and every visit feels like home. Serving Cyberjaya since day one, one generous plate at a time.</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn-primary">View Our Menu</a>
+      <a href="#contact" class="btn-outline">Reserve a Table</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item reveal">
+    <span class="stat-num">50+</span>
+    <span class="stat-label">Menu Items</span>
+  </div>
+  <div class="stat-item reveal" style="transition-delay:.1s">
+    <span class="stat-num">RM20</span>
+    <span class="stat-label">Max Per Meal</span>
+  </div>
+  <div class="stat-item reveal" style="transition-delay:.2s">
+    <span class="stat-num">4.8★</span>
+    <span class="stat-label">Google Rating</span>
+  </div>
+  <div class="stat-item reveal" style="transition-delay:.3s">
+    <span class="stat-num">Free</span>
+    <span class="stat-label">Nearby Parking</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-visual reveal-left">
+    <div class="about-year">Est. in Cyberjaya</div>
+    <div class="about-img-main">🍓</div>
+    <div class="about-img-float">🍳</div>
+  </div>
+  <div class="about-text reveal-right">
+    <span class="section-tag">Our Story</span>
+    <h2 class="section-title">More than just a café — it's <em>a feeling.</em></h2>
+    <div class="divider"></div>
+    <p style="color:var(--text-muted);line-height:1.8;margin-bottom:1.2rem">
+      Strawberry Fields Cafe was born from a simple belief: that incredible food doesn't have to cost a fortune. Tucked in the heart of Cyberjaya, we've become the go-to destination for students pulling late nights, families celebrating weekends, couples on first dates, and friends catching up over tom yum and teh tarik.
+    </p>
+    <p style="color:var(--text-muted);line-height:1.8;margin-bottom:1.6rem">
+      Our kitchen serves a massive menu — from sizzling teppanyaki to comforting rice sets, bold western platters to slurp-worthy tom yum soups, and refreshing local desserts — all at prices that'll make you do a double take. And our portions? Legendary.
+    </p>
+    <div class="about-tags">
+      <span class="tag">Teppanyaki</span>
+      <span class="tag">Tom Yum</span>
+      <span class="tag">Western Grill</span>
+      <span class="tag">Rice Sets</span>
+      <span class="tag">Local Desserts</span>
+      <span class="tag">Beverages</span>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED MENU -->
+<section class="featured" id="menu">
+  <div class="featured-header reveal">
+    <div>
+      <span class="section-tag">Featured Dishes</span>
+      <h2 class="section-title">The dishes everyone's <em>talking about.</em></h2>
+    </div>
+    <a href="#contact" class="btn-outline" style="white-space:nowrap">Full Menu →</a>
+  </div>
+  <div class="dishes-grid">
+    <div class="dish-card reveal">
+      <div class="dish-img">
+        🍳
+        <div class="dish-badge">⭐ Best Seller</div>
+      </div>
+      <div class="dish-body">
+        <div class="dish-name">Chicken Teppanyaki with Rice</div>
+        <div class="dish-desc">Our signature dish. Tender chicken grilled on a hot iron plate, glazed with savoury teppanyaki sauce, served with fluffy steamed rice and seasonal vegetables. Rich, smoky, utterly satisfying.</div>
+        <div class="dish-footer">
+          <span class="dish-price">from RM 12</span>
+          <span class="dish-rating"><span class="stars">★★★★★</span> 4.9</span>
+        </div>
+      </div>
+    </div>
+    <div class="dish-card reveal" style="transition-delay:.1s">
+      <div class="dish-img">
+        🍲
+        <div class="dish-badge">🔥 Spicy</div>
+      </div>
+      <div class="dish-body">
+        <div class="dish-name">Tom Yum Soup</div>
+        <div class="dish-desc">A rich, fiery broth packed with lemongrass, galangal, kaffir lime, and your choice of seafood or chicken. Complex, addictive, and perfect for the Malaysian palate. One bowl is never enough.</div>
+        <div class="dish-footer">
+          <span class="dish-price">from RM 10</span>
+          <span class="dish-rating"><span class="stars">★★★★★</span> 4.8</span>
+        </div>
+      </div>
+    </div>
+    <div class="dish-card reveal" style="transition-delay:.2s">
+      <div class="dish-img">
+        🍧
+      </div>
+      <div class="dish-body">
+        <div class="dish-name">Traditional Cendol</div>
+        <div class="dish-desc">Classic Malaysian cendol with pandan jelly strands, creamy coconut milk, and gula melaka palm sugar syrup. Refreshingly cold, subtly sweet — the perfect way to end your meal.</div>
+        <div class="dish-footer">
+          <span class="dish-price">from RM 5</span>
+          <span class="dish-rating"><span class="stars">★★★★☆</span> 4.5</span>
+        </div>
+      </div>
+    </div>
+    <div class="dish-card reveal" style="transition-delay:.3s">
+      <div class="dish-img">
+        🥩
+        <div class="dish-badge">🌟 Chef's Pick</div>
+      </div>
+      <div class="dish-body">
+        <div class="dish-name">Western Grill Platter</div>
+        <div class="dish-desc">A hearty platter of grilled chicken or beef, served with golden fries, garden salad, coleslaw, and your choice of mushroom or black pepper sauce. Comfort food done right.</div>
+        <div class="dish-footer">
+          <span class="dish-price">from RM 16</span>
+          <span class="dish-rating"><span class="stars">★★★★★</span> 4.7</span>
+        </div>
+      </div>
+    </div>
+    <div class="dish-card reveal" style="transition-delay:.4s">
+      <div class="dish-img">
+        🥤
+      </div>
+      <div class="dish-body">
+        <div class="dish-name">Signature Drinks</div>
+        <div class="dish-desc">From fresh fruit blends and creamy milk teas to iced local favourites like Teh Tarik and Milo Dinosaur — our drinks menu is as generous as our food. Cool down in style.</div>
+        <div class="dish-footer">
+          <span class="dish-price">from RM 3</span>
+          <span class="dish-rating"><span class="stars">★★★★★</span> 4.8</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why" id="why">
+  <div class="reveal">
+    <span class="section-tag">Why People Love Us</span>
+    <h2 class="section-title">Six reasons to keep <em>coming back.</em></h2>
+    <div class="divider"></div>
+  </div>
+  <div class="why-grid">
+    <div class="why-card reveal">
+      <span class="why-icon">🍽️</span>
+      <div class="why-title">Huge Portions</div>
+      <div class="why-desc">We don't do small. Every dish is sized to satisfy — because leaving hungry is not something we'll let happen on our watch.</div>
+    </div>
+    <div class="why-card reveal" style="transition-delay:.1s">
+      <span class="why-icon">💰</span>
+      <div class="why-title">Budget Friendly</div>
+      <div class="why-desc">Meals from as low as RM1. A full, satisfying dinner for under RM20. Real talk — this is the most affordable sit-down cafe in Cyberjaya.</div>
+    </div>
+    <div class="why-card reveal" style="transition-delay:.2s">
+      <span class="why-icon">📖</span>
+      <div class="why-title">Wide Menu Variety</div>
+      <div class="why-desc">Teppanyaki, tom yum, western grills, rice sets, noodles, desserts, and drinks — there's something for literally every mood and craving.</div>
+    </div>
+    <div class="why-card reveal" style="transition-delay:.3s">
+      <span class="why-icon">🤝</span>
+      <div class="why-title">Friendly Service</div>
+      <div class="why-desc">Our attentive, warm, and hardworking team will always go the extra mile to ensure your dining experience is smooth and enjoyable.</div>
+    </div>
+    <div class="why-card reveal" style="transition-delay:.4s">
+      <span class="why-icon">🅿️</span>
+      <div class="why-title">Free Parking</div>
+      <div class="why-desc">Stress-free arrival guaranteed. A free and spacious parking lot is conveniently located right next to the cafe — no hunting, no fees.</div>
+    </div>
+    <div class="why-card reveal" style="transition-delay:.5s">
+      <span class="why-icon">👨‍👩‍👧</span>
+      <div class="why-title">Family Friendly</div>
+      <div class="why-desc">Whether you're dining solo, on a date, with family, or in a group of 15 — our space is designed to welcome everyone, every time.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ATMOSPHERE GALLERY -->
+<section class="atmosphere" id="atmosphere">
+  <div class="atmosphere-header reveal">
+    <span class="section-tag">Gallery</span>
+    <h2 class="section-title">The vibes are always <em>right.</em></h2>
+  </div>
+  <div class="gallery-grid reveal">
+    <div class="gallery-cell">🍳<div class="gallery-label">Sizzling Teppanyaki</div></div>
+    <div class="gallery-cell">🌙<div class="gallery-label">Dinner Vibes</div></div>
+    <div class="gallery-cell">👨‍👩‍👧<div class="gallery-label">Family Tables</div></div>
+    <div class="gallery-cell">🍲<div class="gallery-label">Tom Yum Nights</div></div>
+    <div class="gallery-cell">☕<div class="gallery-label">Cozy Corners</div></div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="reviews-header reveal">
+    <span class="section-tag">Customer Reviews</span>
+    <h2 class="section-title">Don't just take our word <em>for it.</em></h2>
+    <div class="divider"></div>
+    <p class="section-subtitle">Real reviews from real customers — unfiltered, unforgettable.</p>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <div class="review-header">
+        <div class="reviewer-avatar av1">A</div>
+        <div class="reviewer-info">
+          <div class="reviewer-name">Amirul H.</div>
+          <div class="reviewer-meta">Local Guide · 23 reviews</div>
+        </div>
+      </div>
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"Came here with my family for dinner on a Friday night and the place was almost full! Super popular with locals and students. The chicken teppanyaki was absolutely fire — portions are genuinely massive for the price. Will definitely be back. Probably next week honestly."</div>
+      <span class="review-tag">Huge Portions</span>
+      <span class="review-tag">Family Dinner</span>
+    </div>
+    <div class="review-card reveal" style="transition-delay:.1s">
+      <div class="review-header">
+        <div class="reviewer-avatar av2">S</div>
+        <div class="reviewer-info">
+          <div class="reviewer-name">Sarah K.</div>
+          <div class="reviewer-meta">MMU Student · Cyberjaya</div>
+        </div>
+      </div>
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"As a student in Cyberjaya, this place is literally a lifesaver. RM15 for a full meal that actually fills you up? Unheard of. The tom yum is incredible — spicy, sour, super addictive. I've been coming here every week for months and I'm not stopping."</div>
+      <span class="review-tag">Budget Friendly</span>
+      <span class="review-tag">Tom Yum</span>
+    </div>
+    <div class="review-card reveal" style="transition-delay:.2s">
+      <div class="review-header">
+        <div class="reviewer-avatar av3">R</div>
+        <div class="reviewer-info">
+          <div class="reviewer-name">Reza M.</div>
+          <div class="reviewer-meta">Regular Customer</div>
+        </div>
+      </div>
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"The Indonesian staff here are honestly the sweetest people. Super attentive, always smiling, and they really try their best even if English isn't their first language. Food came out in good time even though the place was packed. Highly recommended for groups!"</div>
+      <span class="review-tag">Friendly Staff</span>
+      <span class="review-tag">Fast Service</span>
+    </div>
+    <div class="review-card reveal" style="transition-delay:.3s">
+      <div class="review-header">
+        <div class="reviewer-avatar av4">N</div>
+        <div class="reviewer-info">
+          <div class="reviewer-name">Nurul A.</div>
+          <div class="reviewer-meta">3rd visit this month</div>
+        </div>
+      </div>
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"Parking was so easy — free lot right next to the cafe, no stress. Had the western grill platter and it was genuinely better than some restaurants charging 3x the price. Menu is huge, prices are low, and the atmosphere is really chill and comfortable. What more do you want?"</div>
+      <span class="review-tag">Free Parking</span>
+      <span class="review-tag">Western Food</span>
+    </div>
+    <div class="review-card reveal" style="transition-delay:.4s">
+      <div class="review-header">
+        <div class="reviewer-avatar av5">L</div>
+        <div class="reviewer-info">
+          <div class="reviewer-name">Lim W.H.</div>
+          <div class="reviewer-meta">Food blogger · Cyberjaya</div>
+        </div>
+      </div>
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"This place is a hidden gem, full stop. RM1–20 per person for the amount of food you get is absolutely insane value. Came for dinner, couldn't believe how full the place was on a weekday. The variety on the menu is genuinely impressive — something for everyone."</div>
+      <span class="review-tag">Hidden Gem</span>
+      <span class="review-tag">Repeatable</span>
+    </div>
+    <div class="review-card reveal" style="transition-delay:.5s">
+      <div class="review-header">
+        <div class="reviewer-avatar av6">D</div>
+        <div class="reviewer-info">
+          <div class="reviewer-name">Danial F.</div>
+          <div class="reviewer-meta">Brought the whole family</div>
+        </div>
+      </div>
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"Brought my parents, siblings, and cousins — 11 people total — and everyone was happy. That's rare. The cendol was refreshing, chicken teppanyaki was phenomenal, and the service team handled our big table with so much patience and warmth. This cafe has a permanent spot in our hearts."</div>
+      <span class="review-tag">Large Groups</span>
+      <span class="review-tag">Cendol</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-info reveal-left">
+    <span class="section-tag">Find Us</span>
+    <h2 class="section-title">Come see us in <em>Cyberjaya.</em></h2>
+    <div class="divider"></div>
+    <div class="contact-items">
+      <div class="contact-item">
+        <span class="contact-icon">📍</span>
+        <div>
+          <div class="contact-label">Location</div>
+          <div class="contact-value">Strawberry Fields Cafe<br>Cyberjaya, Selangor, Malaysia<br><span style="font-size:.82rem;color:var(--text-muted)">(Free parking lot available nearby)</span></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">🕐</span>
+        <div>
+          <div class="contact-label">Opening Hours</div>
+          <div class="hours-grid">
+            <span class="day">Monday – Friday</span><span class="time">11:00 AM – 11:00 PM</span>
+            <span class="day">Saturday</span><span class="time">10:00 AM – 11:30 PM</span>
+            <span class="day">Sunday</span><span class="time">10:00 AM – 10:30 PM</span>
+          </div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">📞</span>
+        <div>
+          <div class="contact-label">Phone</div>
+          <div class="contact-value">+60 3-XXXX XXXX</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">✉️</span>
+        <div>
+          <div class="contact-label">Email</div>
+          <div class="contact-value">hello@strawberryfieldscafe.my</div>
+        </div>
+      </div>
+    </div>
+    <div class="social-links">
+      <a href="#" class="social-link" title="Facebook">f</a>
+      <a href="#" class="social-link" title="Instagram">📸</a>
+      <a href="#" class="social-link" title="TikTok">🎵</a>
+      <a href="#" class="social-link" title="WhatsApp">💬</a>
+    </div>
+  </div>
+  <div class="reveal-right">
+    <div class="map-placeholder">
+      <div class="map-icon">🗺️</div>
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--cream);margin-bottom:.5rem">Strawberry Fields Cafe</h3>
+      <p>Located in the heart of Cyberjaya, easily accessible from major roads with free nearby parking.</p>
+      <a href="https://maps.google.com" target="_blank" class="map-link">Open in Google Maps →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FLOATING CTA -->
+<a href="#contact" class="floating-cta">🍓 Reserve a Table</a>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">Strawberry Fields <span>Cafe</span></span>
+  <div class="footer-tagline">"Huge Portions. Affordable Prices. Unforgettable Taste."</div>
+  <div class="footer-links">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#menu">Menu</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#atmosphere">Gallery</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="footer-copy">© 2025 Strawberry Fields Cafe, Cyberjaya. All rights reserved. Made with 🍓 in Malaysia.</div>
+</footer>
+
+<script>
+// Navbar scroll
+const nav = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// Reveal on scroll
+const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.12 });
+reveals.forEach(el => io.observe(el));
+
+// Hamburger (mobile)
+function toggleMenu() {
+  const links = document.querySelector('.nav-links');
+  const cta = document.querySelector('.nav-cta');
+  if (links) {
+    const isOpen = links.style.display === 'flex';
+    links.style.cssText = isOpen ? '' : 'display:flex;flex-direction:column;position:fixed;top:70px;left:0;right:0;background:rgba(26,15,10,.97);padding:2rem;gap:1.5rem;z-index:99;backdrop-filter:blur(12px)';
+    if (cta) cta.style.display = isOpen ? '' : 'block';
+  }
+}
+
+// Counter animation for stats
+const statNums = document.querySelectorAll('.stat-num');
+const statIO = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting && !e.target.dataset.counted) {
+      e.target.dataset.counted = true;
+      e.target.style.transition = 'transform .5s ease';
+      e.target.style.transform = 'scale(1.05)';
+      setTimeout(() => { e.target.style.transform = 'scale(1)'; }, 500);
+    }
+  });
+}, { threshold: 0.5 });
+statNums.forEach(el => statIO.observe(el));
+</script>
+</body>
+</html>
